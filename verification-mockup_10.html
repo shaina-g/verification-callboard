@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification System Mockup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            color: #1a1a1a;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .nav {
+            display: flex;
+            gap: 24px;
+            flex: 1;
+        }
+
+        .nav-item {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            color: #1a1a1a;
+        }
+
+        .nav-item.active {
+            color: #1a1a1a;
+            border-bottom-color: #1a1a1a;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .env-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Page Switcher */
+        .page-switcher {
+            background: white;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 16px 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .page-btn {
+            padding: 8px 16px;
+            border: 1px solid #e5e5e5;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover {
+            border-color: #1a1a1a;
+        }
+
+        .page-btn.active {
+            background: #1a1a1a;
+            color: white;
+            border-color: #1a1a1a;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* WO Page Styles */
+        .wo-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .wo-header {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .wo-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .wo-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .meta-item label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .meta-item .value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .state-badge {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .wo-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 16px;
+        }
+
+        .op-list {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .op-item {
+            padding: 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .op-item:hover {
+            border-color: #1a1a1a;
+        }
+
+        .op-item.active {
+            background: #f0f9ff;
+            border-color: #0284c7;
+        }
+
+        .op-main {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .op-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .request-verification-btn {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .request-verification-btn:hover {
+            background: #000;
+            transform: translateY(-1px);
+        }
+
+        /* Callboard Styles */
+        .callboard-container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .callboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .callboard-title {
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .callboard-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: #1a1a1a;
+        }
+
+        .tab-btn.active {
+            color: #1a1a1a;
+            border-bottom-color: #1a1a1a;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .count-badge {
+            background: #f3f4f6;
+            color: #666;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            text-align: left;
+            padding: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        .table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 14px;
+        }
+
+        .table tr:hover {
+            background: #f9fafb;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .wo-link {
+            color: #0284c7;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .wo-link:hover {
+            text-decoration: underline;
+        }
+
+        .priority-urgent {
+            color: #dc2626;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .priority-urgent::before {
+            content: '↑';
+        }
+
+        .elapsed-time {
+            font-weight: 600;
+        }
+
+        .elapsed-urgent {
+            color: #dc2626;
+        }
+
+        .elapsed-warning {
+            color: #ea580c;
+        }
+
+        .inspector-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .fail-btn {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .fail-btn:hover {
+            background: #fecaca;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-passed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-cancelled {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 24px 24px 16px;
+            border-bottom: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .close-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .form-label.required::after {
+            content: ' *';
+            color: #dc2626;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #1a1a1a;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .sn-selector {
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .sn-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sn-item:hover {
+            background: #f3f4f6;
+        }
+
+        .sn-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .sn-count {
+            font-size: 13px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #666;
+            border: 1px solid #e5e5e5;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        .btn-primary {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #000;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .help-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px;
+        }
+
+        .verification-option {
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .verification-option:hover {
+            border-color: #1a1a1a;
+        }
+
+        .verification-option.selected {
+            border-color: #1a1a1a;
+            background: #f9fafb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">🔥</div>
+        <nav class="nav">
+            <a href="#" class="nav-item">RFQs</a>
+            <a href="#" class="nav-item">Orders</a>
+            <a href="#" class="nav-item">Designs</a>
+            <a href="#" class="nav-item">Planning</a>
+            <a href="#" class="nav-item">Build</a>
+            <a href="#" class="nav-item">Tooling</a>
+            <a href="#" class="nav-item">Nessie</a>
+            <a href="#" class="nav-item">Admin</a>
+        </nav>
+        <div class="header-right">
+            <div class="env-badge">STAGING</div>
+        </div>
+    </div>
+
+    <!-- Page Switcher -->
+    <div class="page-switcher">
+        <button class="page-btn active" onclick="switchPage('wo')">WO Page</button>
+        <button class="page-btn" onclick="switchPage('callboard')">Verification Callboard</button>
+    </div>
+
+    <!-- WO Page -->
+    <div class="page active" id="wo-page">
+        <div class="wo-container">
+            <div class="breadcrumb">
+                📋 Work Orders › <strong>ANDU-321</strong>
+            </div>
+
+            <div class="wo-header">
+                <div class="wo-title">WO: ANDU-321</div>
+                <div class="wo-meta">
+                    <div class="meta-item">
+                        <label>Priority</label>
+                        <div class="value">None</div>
+                    </div>
+                    <div class="meta-item">
+                        <label>State</label>
+                        <div class="value"><span class="state-badge">IN PROCESS INSPECTION</span></div>
+                    </div>
+                    <div class="meta-item">
+                        <label>Released</label>
+                        <div class="value">Mar 11, 2025</div>
+                    </div>
+                    <div class="meta-item">
+                        <label>Assignee</label>
+                        <div class="value">Unassigned</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wo-content">
+                <div class="op-list">
+                    <div class="op-item active">
+                        <strong>OP 10</strong> Kitting
+                    </div>
+                    <div class="op-item">
+                        <strong>OP 20</strong> Inspection
+                    </div>
+                </div>
+
+                <div class="op-main">
+                    <div class="op-header">
+                        <div>
+                            <h2 id="op-title">OP 10 Kitting</h2>
+                            <div style="color: #666; font-size: 14px; margin-top: 4px;">OP Elapsed Time: 4h 49m</div>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <span id="verification-status" style="display: none; color: #0284c7; font-size: 14px; font-weight: 600;">
+                                🔔 Verification Requested
+                            </span>
+                            <button class="request-verification-btn" id="clock-in-btn" style="background: #16a34a;" onclick="handleClockIn()">
+                                Clock In
+                            </button>
+                            <button class="request-verification-btn" id="request-verification-btn" style="display: none;" onclick="openRequestModal()">
+                                Request Verification
+                            </button>
+                            <button class="request-verification-btn" id="clock-out-btn" style="display: none; background: #dc2626;" onclick="openClockOutModal()">
+                                Clock Out
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="padding: 20px; background: #f9fafb; border-radius: 6px;">
+                        <strong>Kit the following parts:</strong>
+                        <div style="margin-top: 8px; color: #666;">&lt;Insert Screenshot of BOM or table of ME-created BOM&gt;</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Callboard Page -->
+    <div class="page" id="callboard-page">
+        <div class="callboard-container">
+            <div class="callboard-header">
+                <h1 class="callboard-title">📋 Verification Callboard</h1>
+            </div>
+
+            <div class="callboard-tabs">
+                <button class="tab-btn active" onclick="switchTab('active')">Active Calls</button>
+                <button class="tab-btn" onclick="switchTab('history')">History</button>
+            </div>
+
+            <!-- Active Tab -->
+            <div class="tab-content active" id="active-tab">
+                <!-- Pending Requests -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            Pending Requests
+                            <span class="count-badge" id="pending-count">2</span>
+                        </div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>WO #</th>
+                                <th>Op/Step</th>
+                                <th>Elapsed Time</th>
+                                <th>Priority</th>
+                                <th>Location</th>
+                                <th>SNs</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pending-tbody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- In Progress Requests -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            In Progress
+                            <span class="count-badge" id="inprogress-count">1</span>
+                        </div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>WO #</th>
+                                <th>Op/Step</th>
+                                <th>Inspector</th>
+                                <th>Priority</th>
+                                <th>Location</th>
+                                <th>SNs</th>
+                                <th>Notes</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inprogress-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="history-tab">
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            Call History
+                            <span class="count-badge" id="history-count">12</span>
+                        </div>
+                        <div style="font-size: 13px; color: #666;">Leadership Only</div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>WO #</th>
+                                <th>User</th>
+                                <th>Op/Step</th>
+                                <th>Status</th>
+                                <th>Inspector</th>
+                                <th>Requested</th>
+                                <th>Completed</th>
+                                <th>Total Time</th>
+                                <th>Location</th>
+                                <th>SNs</th>
+                                <th>Reason/Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Verification Modal -->
+    <div class="modal-overlay" id="request-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Request Verification</h3>
+                <button class="close-btn" onclick="closeRequestModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="request-form">
+                    <div class="form-group">
+                        <label class="form-label required">Serial Numbers</label>
+                        <div class="sn-selector">
+                            <div class="sn-item">
+                                <input type="checkbox" class="sn-checkbox" id="sn1" checked>
+                                <label for="sn1" style="cursor: pointer;">00001</label>
+                            </div>
+                            <div class="sn-item">
+                                <input type="checkbox" class="sn-checkbox" id="sn2">
+                                <label for="sn2" style="cursor: pointer;">00002</label>
+                            </div>
+                            <div class="sn-item">
+                                <input type="checkbox" class="sn-checkbox" id="sn3">
+                                <label for="sn3" style="cursor: pointer;">00003</label>
+                            </div>
+                        </div>
+                        <div class="sn-count">1 SN selected</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Location</label>
+                        <input type="text" class="form-input" placeholder="e.g., Station 3, Zone 1 Desk 6" required>
+                        <div class="help-text">Where is the work located for inspection?</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-textarea" placeholder="Add any additional notes for the inspector..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeRequestModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitRequest()">Request Verification</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fail Call Modal -->
+    <div class="modal-overlay" id="fail-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Fail Verification Call</h3>
+                <button class="close-btn" onclick="closeFailModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="fail-form">
+                    <div class="form-group">
+                        <label class="form-label">Work Order</label>
+                        <div class="font-weight-600" style="font-weight: 600; padding: 8px 0;">TEST-10-565 - OP 20 Final Inspection</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Failure Reason</label>
+                        <select class="form-select" required>
+                            <option value="">Select a reason...</option>
+                            <option value="not-ready">Work Not Ready for Inspection</option>
+                            <option value="wrong-location">Work Not in Correct Location / Not Properly Staged</option>
+                            <option value="tech-unavailable">Technician Not Available (Witness Required)</option>
+                            <option value="incorrect-info">Incorrect Job / Serial / Lot provided</option>
+                            <option value="ncr">Non-Conformance Generated</option>
+                            <option value="missing-docs">Missing or Incomplete Documentation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required">Notes</label>
+                        <textarea class="form-textarea" placeholder="Provide details about why the call is being failed..." required></textarea>
+                        <div class="help-text">This information will be tracked for reporting purposes</div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeFailModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="submitFail()">Fail Call</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clock Out Modal (for Verification Operations) -->
+    <div class="modal-overlay" id="clockout-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Clock Out</h3>
+                <button class="close-btn" onclick="closeClockOutModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="verification-alert" style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 6px; padding: 16px; margin-bottom: 24px; display: none;">
+                    <div style="font-weight: 600; margin-bottom: 8px;">This operation has a verification request</div>
+                    <div style="font-size: 14px; color: #666;">You must pass or fail the verification call before clocking out.</div>
+                </div>
+
+                <form id="clockout-form">
+                    <div class="form-group">
+                        <label class="form-label">Current User</label>
+                        <div style="font-weight: 600; padding: 8px 0;">Inspector: John Doe</div>
+                    </div>
+
+                    <div id="verification-result-section" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">Verification Result</label>
+                            <div style="display: flex; gap: 12px; margin-top: 8px;">
+                                <label style="flex: 1; cursor: pointer;">
+                                    <input type="radio" name="verification-result" value="pass" style="display: none;" onchange="handleVerificationResultChange('pass')">
+                                    <div id="pass-option" class="verification-option">
+                                        <div style="font-size: 24px; margin-bottom: 8px;">✓</div>
+                                        <div style="font-weight: 600;">Pass</div>
+                                        <div style="font-size: 13px; color: #666; margin-top: 4px;">Work meets requirements</div>
+                                    </div>
+                                </label>
+                                <label style="flex: 1; cursor: pointer;">
+                                    <input type="radio" name="verification-result" value="fail" style="display: none;" onchange="handleVerificationResultChange('fail')">
+                                    <div id="fail-option" class="verification-option">
+                                        <div style="font-size: 24px; margin-bottom: 8px;">✗</div>
+                                        <div style="font-weight: 600;">Fail</div>
+                                        <div style="font-size: 13px; color: #666; margin-top: 4px;">Work has issues</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="fail-fields" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label required">Failure Reason</label>
+                                <select class="form-select" id="clockout-fail-reason">
+                                    <option value="">Select a reason...</option>
+                                    <option value="not-ready">Work Not Ready for Inspection</option>
+                                    <option value="wrong-location">Work Not in Correct Location / Not Properly Staged</option>
+                                    <option value="tech-unavailable">Technician Not Available (Witness Required)</option>
+                                    <option value="incorrect-info">Incorrect Job / Serial / Lot provided</option>
+                                    <option value="ncr">Non-Conformance Generated</option>
+                                    <option value="missing-docs">Missing or Incomplete Documentation</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">Notes</label>
+                                <textarea class="form-textarea" id="clockout-fail-notes" placeholder="Provide details about why the call is being failed..."></textarea>
+                                <div class="help-text">This information will be tracked for reporting purposes</div>
+                            </div>
+                        </div>
+
+                        <div id="pass-fields" style="display: none;">
+                            <div class="form-group">
+                                <label class="form-label">Notes (Optional)</label>
+                                <textarea class="form-textarea" id="clockout-pass-notes" placeholder="Add any additional notes..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="regular-notes" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">Notes (Optional)</label>
+                            <textarea class="form-textarea" placeholder="Add any notes about this operation..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeClockOutModal()">Cancel</button>
+                <button class="btn btn-primary" id="clockout-submit-btn" onclick="submitClockOut()">Complete and Clock Out</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application state
+        let state = {
+            currentWO: 'ANDU-321',
+            currentOP: 'OP 10',
+            currentlyClockedIn: false,
+            workOrders: {
+                'ANDU-321': {
+                    title: 'ANDU-321',
+                    ops: [
+                        { id: 'OP 10', name: 'Kitting', sns: ['00001', '00002', '00003'] },
+                        { id: 'OP 20', name: 'Inspection', sns: ['00001', '00002'] },
+                        { id: 'OP 30', name: 'Assembly', sns: ['00001', '00002', '00003'] },
+                        { id: 'OP 40', name: 'Welding', sns: ['00001'] },
+                        { id: 'OP 50', name: 'Surface Treatment', sns: ['00001', '00002'] },
+                        { id: 'OP 60', name: 'Final QC', sns: ['00001', '00002', '00003'] }
+                    ]
+                }
+            },
+            pendingCalls: [
+                {
+                    id: 10,
+                    user: 'Michael Chen',
+                    avatar: 'MC',
+                    gradient: 'linear-gradient(135deg, #fddb92 0%, #d1fdff 100%)',
+                    wo: 'MILL-22-2501',
+                    op: 'OP 40 - CNC Machining Check',
+                    elapsed: '3m',
+                    priority: 'Urgent',
+                    location: 'CNC Bay 3',
+                    notes: 'First article inspection',
+                    sns: ['SN-2501-FA']
+                },
+                {
+                    id: 1,
+                    user: 'Hubert Capistrano',
+                    avatar: 'HC',
+                    gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    wo: 'MILL-22-2380',
+                    op: 'MILL - In-Process Inspection - Lap Splice (OP 60 ST 70)',
+                    elapsed: '2m',
+                    priority: 'Urgent',
+                    location: 'Zone 1 Desk 6',
+                    notes: '',
+                    sns: ['SN-4521', 'SN-4522']
+                },
+                {
+                    id: 4,
+                    user: 'Lisa Wong',
+                    avatar: 'LW',
+                    gradient: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+                    wo: 'MILL-22-2405',
+                    op: 'OP 15 - Drilling',
+                    elapsed: '22m',
+                    priority: 'High',
+                    location: 'Zone 2 Desk 3',
+                    notes: 'Need witness for spec verification',
+                    sns: ['SN-2405-A', 'SN-2405-B', 'SN-2405-C']
+                },
+                {
+                    id: 9,
+                    user: 'Jennifer Lopez',
+                    avatar: 'JL',
+                    gradient: 'linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%)',
+                    wo: 'TEST-10-678',
+                    op: 'OP 12 - Bonding Inspection',
+                    elapsed: '18m',
+                    priority: 'High',
+                    location: 'Bond Lab',
+                    notes: '',
+                    sns: ['SN-678']
+                },
+                {
+                    id: 2,
+                    user: 'Shaina Gill',
+                    avatar: 'SG',
+                    gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                    wo: 'ANDU-321',
+                    op: 'OP 10 - Kitting',
+                    elapsed: '15m',
+                    priority: 'None',
+                    location: 'Station 3',
+                    notes: 'All parts staged and ready',
+                    sns: ['00001']
+                },
+                {
+                    id: 3,
+                    user: 'Alex Martinez',
+                    avatar: 'AM',
+                    gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+                    wo: 'TEST-99-112',
+                    op: 'OP 05 - Material Prep',
+                    elapsed: '8m',
+                    priority: 'None',
+                    location: 'Prep Area A',
+                    notes: '',
+                    sns: ['SN-9901']
+                },
+                {
+                    id: 8,
+                    user: 'Tom Bradley',
+                    avatar: 'TB',
+                    gradient: 'linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)',
+                    wo: 'ANDU-445',
+                    op: 'OP 25 - Hardware Installation',
+                    elapsed: '5m',
+                    priority: 'None',
+                    location: 'Assembly Station 7',
+                    notes: 'Torque specs in traveler',
+                    sns: ['00445-01', '00445-02']
+                }
+            ],
+            inProgressCalls: [
+                {
+                    id: 6,
+                    user: 'Kevin Park',
+                    avatar: 'KP',
+                    gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+                    wo: 'ANDU-298',
+                    op: 'OP 35 - Welding Inspection',
+                    inspector: { name: 'Jane Smith', avatar: 'JS', started: '3m ago' },
+                    priority: 'None',
+                    location: 'Welding Bay 2',
+                    notes: 'All welds complete',
+                    sns: ['SN-298-01']
+                },
+                {
+                    id: 11,
+                    user: 'Patricia Moore',
+                    avatar: 'PM',
+                    gradient: 'linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%)',
+                    wo: 'TEST-10-721',
+                    op: 'OP 18 - Electrical Testing',
+                    inspector: { name: 'Mike Johnson', avatar: 'MJ', started: '6m ago' },
+                    priority: 'High',
+                    location: 'Test Lab 2',
+                    notes: 'Full electrical checkout required',
+                    sns: ['SN-721-E1', 'SN-721-E2']
+                },
+                {
+                    id: 5,
+                    user: 'Maria Booker',
+                    avatar: 'MB',
+                    gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                    wo: 'TEST-10-565',
+                    op: 'OP 20 - Final Inspection',
+                    inspector: { name: 'John Doe', avatar: 'JD', started: '8m ago' },
+                    priority: 'None',
+                    location: 'Assembly Area B',
+                    notes: 'Ready for final QC',
+                    sns: ['00005']
+                },
+                {
+                    id: 7,
+                    user: 'Rachel Green',
+                    avatar: 'RG',
+                    gradient: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)',
+                    wo: 'MILL-22-2398',
+                    op: 'OP 25 - Surface Treatment',
+                    inspector: { name: 'John Doe', avatar: 'JD', started: '12m ago' },
+                    priority: 'Urgent',
+                    location: 'Treatment Room 1',
+                    notes: '',
+                    sns: ['SN-2398']
+                },
+                {
+                    id: 12,
+                    user: 'Steven Taylor',
+                    avatar: 'ST',
+                    gradient: 'linear-gradient(135deg, #d7d2cc 0%, #304352 100%)',
+                    wo: 'ANDU-412',
+                    op: 'OP 45 - Paint Inspection',
+                    inspector: { name: 'Jane Smith', avatar: 'JS', started: '15m ago' },
+                    priority: 'None',
+                    location: 'Paint Booth 3',
+                    notes: 'Check for orange peel',
+                    sns: ['00412-01']
+                }
+            ],
+            historyCalls: [
+                {
+                    wo: 'MILL-22-1245',
+                    user: 'Robert Chen',
+                    op: 'OP 30 - Welding Inspection',
+                    status: 'Passed',
+                    inspector: 'John Doe',
+                    requested: 'Feb 4, 9:15 AM',
+                    completed: 'Feb 4, 9:32 AM',
+                    totalTime: '17m',
+                    reason: 'All welds meet spec',
+                    location: 'Welding Bay 1',
+                    sns: ['SN-1245-A', 'SN-1245-B']
+                },
+                {
+                    wo: 'TEST-10-432',
+                    user: 'Sarah Williams',
+                    op: 'OP 10 - Material Inspection',
+                    status: 'Failed',
+                    inspector: 'Jane Smith',
+                    requested: 'Feb 4, 8:45 AM',
+                    completed: 'Feb 4, 8:58 AM',
+                    totalTime: '13m',
+                    reason: 'Work Not Ready for Inspection - Missing documentation',
+                    location: 'Station 7',
+                    sns: ['SN-432']
+                },
+                {
+                    wo: 'ANDU-298',
+                    user: 'David Kim',
+                    op: 'OP 15 - Assembly Check',
+                    status: 'Cancelled',
+                    inspector: '—',
+                    requested: 'Feb 4, 8:20 AM',
+                    completed: 'Feb 4, 8:25 AM',
+                    totalTime: '5m',
+                    reason: 'Tech cancelled - found error before inspection',
+                    location: 'Assembly Area A',
+                    sns: ['SN-298-X']
+                },
+                {
+                    wo: 'MILL-22-2301',
+                    user: 'Emma Davis',
+                    op: 'OP 45 - Final QC',
+                    status: 'Passed',
+                    inspector: 'John Doe',
+                    requested: 'Feb 4, 7:30 AM',
+                    completed: 'Feb 4, 7:55 AM',
+                    totalTime: '25m',
+                    reason: 'All dimensions within tolerance',
+                    location: 'QC Lab',
+                    sns: ['SN-2301-01', 'SN-2301-02']
+                },
+                {
+                    wo: 'TEST-10-521',
+                    user: 'Marcus Johnson',
+                    op: 'OP 12 - Hardware Install',
+                    status: 'Failed',
+                    inspector: 'Jane Smith',
+                    requested: 'Feb 4, 7:10 AM',
+                    completed: 'Feb 4, 7:18 AM',
+                    totalTime: '8m',
+                    reason: 'Technician Not Available (Witness Required)',
+                    location: 'Station 12',
+                    sns: ['SN-521']
+                },
+                {
+                    wo: 'ANDU-275',
+                    user: 'Nina Patel',
+                    op: 'OP 08 - Coating',
+                    status: 'Passed',
+                    inspector: 'John Doe',
+                    requested: 'Feb 4, 6:45 AM',
+                    completed: 'Feb 4, 7:05 AM',
+                    totalTime: '20m',
+                    reason: 'Coating thickness verified',
+                    location: 'Coating Bay',
+                    sns: ['SN-275-A']
+                },
+                {
+                    wo: 'TEST-10-389',
+                    user: 'George Harris',
+                    op: 'OP 22 - Pressure Test',
+                    status: 'Passed',
+                    inspector: 'Mike Johnson',
+                    requested: 'Feb 4, 6:15 AM',
+                    completed: 'Feb 4, 6:42 AM',
+                    totalTime: '27m',
+                    reason: 'Passed at 3000 PSI',
+                    location: 'Test Lab 1',
+                    sns: ['SN-389-PT']
+                },
+                {
+                    wo: 'MILL-22-2267',
+                    user: 'Amanda Lee',
+                    op: 'OP 55 - CMM Inspection',
+                    status: 'Failed',
+                    inspector: 'John Doe',
+                    requested: 'Feb 4, 5:50 AM',
+                    completed: 'Feb 4, 6:08 AM',
+                    totalTime: '18m',
+                    reason: 'Non-Conformance Generated - Hole spacing out of tolerance',
+                    location: 'CMM Room',
+                    sns: ['SN-2267-01']
+                },
+                {
+                    wo: 'ANDU-356',
+                    user: 'Carlos Rodriguez',
+                    op: 'OP 33 - Rivet Inspection',
+                    status: 'Passed',
+                    inspector: 'Jane Smith',
+                    requested: 'Feb 4, 5:20 AM',
+                    completed: 'Feb 4, 5:38 AM',
+                    totalTime: '18m',
+                    reason: 'All rivets properly set',
+                    location: 'Rivet Station 4',
+                    sns: ['SN-356-R1', 'SN-356-R2']
+                },
+                {
+                    wo: 'TEST-10-445',
+                    user: 'Diana Chen',
+                    op: 'OP 16 - Pre-Assembly Check',
+                    status: 'Failed',
+                    inspector: 'Mike Johnson',
+                    requested: 'Feb 4, 4:55 AM',
+                    completed: 'Feb 4, 5:02 AM',
+                    totalTime: '7m',
+                    reason: 'Work Not in Correct Location / Not Properly Staged',
+                    location: 'Station 9',
+                    sns: ['SN-445']
+                },
+                {
+                    wo: 'MILL-22-2189',
+                    user: 'Frank Miller',
+                    op: 'OP 28 - Torque Verification',
+                    status: 'Passed',
+                    inspector: 'John Doe',
+                    requested: 'Feb 4, 4:30 AM',
+                    completed: 'Feb 4, 4:51 AM',
+                    totalTime: '21m',
+                    reason: 'All fasteners within spec',
+                    location: 'Assembly Station 5',
+                    sns: ['SN-2189-T1', 'SN-2189-T2', 'SN-2189-T3']
+                }
+            ]
+        };
+
+        let currentFailCallId = null;
+
+        // Initialize
+        function init() {
+            renderCallboard();
+            renderWOPage();
+        }
+
+        // Page switching
+        function switchPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+            
+            if (page === 'wo') {
+                document.getElementById('wo-page').classList.add('active');
+                document.querySelectorAll('.page-btn')[0].classList.add('active');
+            } else {
+                document.getElementById('callboard-page').classList.add('active');
+                document.querySelectorAll('.page-btn')[1].classList.add('active');
+                renderCallboard();
+            }
+        }
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'active') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('active-tab').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('history-tab').classList.add('active');
+            }
+        }
+
+        // Select operation
+        function selectOp(opId) {
+            state.currentOP = opId;
+            renderWOPage();
+        }
+
+        // Render WO page
+        function renderWOPage() {
+            const wo = state.workOrders[state.currentWO];
+            const currentOp = wo.ops.find(op => op.id === state.currentOP);
+            
+            // Update operations list
+            const opList = document.querySelector('.op-list');
+            opList.innerHTML = wo.ops.map(op => `
+                <div class="op-item ${op.id === state.currentOP ? 'active' : ''}" onclick="selectOp('${op.id}')">
+                    <strong>${op.id}</strong> ${op.name}
+                </div>
+            `).join('');
+
+            // Update operation header
+            document.querySelector('#op-title').textContent = `${currentOp.id} ${currentOp.name}`;
+            
+            // Update buttons based on verification status
+            updateWOPageButtons();
+        }
+
+        // Request modal
+        function openRequestModal() {
+            const wo = state.workOrders[state.currentWO];
+            const currentOp = wo.ops.find(op => op.id === state.currentOP);
+            
+            // Update SN selector
+            const snSelector = document.querySelector('.sn-selector');
+            snSelector.innerHTML = currentOp.sns.map((sn, idx) => `
+                <div class="sn-item">
+                    <input type="checkbox" class="sn-checkbox" id="sn${idx}" ${idx === 0 ? 'checked' : ''}>
+                    <label for="sn${idx}" style="cursor: pointer;">${sn}</label>
+                </div>
+            `).join('');
+            
+            updateSNCount();
+            
+            // Add event listeners
+            document.querySelectorAll('.sn-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', updateSNCount);
+            });
+            
+            document.getElementById('request-modal').classList.add('active');
+        }
+
+        function closeRequestModal() {
+            document.getElementById('request-modal').classList.remove('active');
+            document.getElementById('request-form').reset();
+        }
+
+        function updateSNCount() {
+            const count = document.querySelectorAll('.sn-checkbox:checked').length;
+            document.querySelector('.sn-count').textContent = `${count} SN selected`;
+        }
+
+        function submitRequest() {
+            const location = document.querySelector('#request-form input[type="text"]').value;
+            const notes = document.querySelector('#request-form textarea').value;
+            const selectedSNs = Array.from(document.querySelectorAll('.sn-checkbox:checked'))
+                .map(cb => cb.nextElementSibling.textContent);
+            
+            if (!location) {
+                alert('Please enter a location');
+                return;
+            }
+            
+            if (selectedSNs.length === 0) {
+                alert('Please select at least one serial number');
+                return;
+            }
+
+            const wo = state.workOrders[state.currentWO];
+            const currentOp = wo.ops.find(op => op.id === state.currentOP);
+            
+            // Add to pending calls
+            const newCall = {
+                id: Date.now(),
+                user: 'You (Current User)',
+                avatar: 'CU',
+                gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                wo: state.currentWO,
+                op: `${currentOp.id} - ${currentOp.name}`,
+                elapsed: '0m',
+                priority: 'None',
+                location: location,
+                notes: notes,
+                sns: selectedSNs
+            };
+            
+            state.pendingCalls.push(newCall);
+            
+            // Show success message
+            showToast('Verification request submitted! All inspectors have been notified.');
+            
+            closeRequestModal();
+            renderCallboard();
+        }
+
+        // Fail modal
+        function openFailModal(callId) {
+            currentFailCallId = callId;
+            const call = state.inProgressCalls.find(c => c.id === callId);
+            
+            document.querySelector('#fail-form .font-weight-600').textContent = 
+                `${call.wo} - ${call.op}`;
+            
+            document.getElementById('fail-modal').classList.add('active');
+        }
+
+        function closeFailModal() {
+            document.getElementById('fail-modal').classList.remove('active');
+            document.getElementById('fail-form').reset();
+            currentFailCallId = null;
+        }
+
+        function submitFail() {
+            const reason = document.querySelector('#fail-form select').value;
+            const notes = document.querySelector('#fail-form textarea').value;
+            
+            if (!reason || !notes) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const call = state.inProgressCalls.find(c => c.id === currentFailCallId);
+            
+            // Move to history
+            state.historyCalls.unshift({
+                wo: call.wo,
+                user: call.user,
+                op: call.op,
+                status: 'Failed',
+                inspector: call.inspector.name,
+                requested: 'Feb 4, 10:05 AM',
+                completed: 'Feb 4, 10:20 AM',
+                totalTime: '15m',
+                reason: `${document.querySelector('#fail-form select option:checked').textContent} - ${notes}`,
+                location: call.location,
+                sns: call.sns
+            });
+            
+            // Remove from in progress
+            state.inProgressCalls = state.inProgressCalls.filter(c => c.id !== currentFailCallId);
+            
+            showToast('Call failed and logged to history. Inspector will need to clock out separately.');
+            
+            closeFailModal();
+            renderCallboard();
+        }
+
+        // Render callboard
+        function renderCallboard() {
+            renderPendingCalls();
+            renderInProgressCalls();
+            renderHistoryCalls();
+        }
+
+        function renderPendingCalls() {
+            const tbody = document.querySelector('#pending-tbody');
+            tbody.innerHTML = state.pendingCalls.map(call => `
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar" style="background: ${call.gradient};">${call.avatar}</div>
+                            ${call.user}
+                        </div>
+                    </td>
+                    <td><a href="#" class="wo-link" onclick="navigateToWO('${call.wo}', '${call.op.split(' - ')[0]}'); return false;">${call.wo}</a></td>
+                    <td>${call.op}</td>
+                    <td><span class="elapsed-time ${call.elapsed === '2m' || parseInt(call.elapsed) > 20 ? 'elapsed-urgent' : ''}">${call.elapsed}</span></td>
+                    <td>${call.priority === 'Urgent' || call.priority === 'High' ? `<span class="priority-urgent">${call.priority}</span>` : call.priority}</td>
+                    <td>${call.location}</td>
+                    <td>${call.sns.join(', ')}</td>
+                    <td>${call.notes}</td>
+                </tr>
+            `).join('');
+            
+            document.querySelector('#pending-count').textContent = state.pendingCalls.length;
+        }
+
+        function renderInProgressCalls() {
+            const tbody = document.querySelector('#inprogress-tbody');
+            tbody.innerHTML = state.inProgressCalls.map(call => `
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar" style="background: ${call.gradient};">${call.avatar}</div>
+                            ${call.user}
+                        </div>
+                    </td>
+                    <td><a href="#" class="wo-link" onclick="navigateToWO('${call.wo}', '${call.op.split(' - ')[0]}'); return false;">${call.wo}</a></td>
+                    <td>${call.op}</td>
+                    <td>
+                        <div class="inspector-info">
+                            <div class="user-avatar" style="width: 28px; height: 28px; font-size: 12px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">${call.inspector.avatar}</div>
+                            <div>
+                                <div style="font-weight: 600; color: #1a1a1a;">${call.inspector.name}</div>
+                                <div style="font-size: 12px;">Started ${call.inspector.started}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${call.priority === 'Urgent' ? `<span class="priority-urgent">${call.priority}</span>` : call.priority}</td>
+                    <td>${call.location}</td>
+                    <td>${call.sns.join(', ')}</td>
+                    <td>${call.notes}</td>
+                    <td>
+                        <button class="fail-btn" onclick="openFailModal(${call.id})">Fail Call</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            document.querySelector('#inprogress-count').textContent = state.inProgressCalls.length;
+        }
+
+        function renderHistoryCalls() {
+            const tbody = document.querySelector('#history-tbody');
+            tbody.innerHTML = state.historyCalls.map(call => `
+                <tr>
+                    <td><a href="#" class="wo-link" onclick="navigateToWO('${call.wo}', '${call.op.split(' - ')[0]}'); return false;">${call.wo}</a></td>
+                    <td>${call.user}</td>
+                    <td>${call.op}</td>
+                    <td><span class="status-badge status-${call.status.toLowerCase()}">${call.status}</span></td>
+                    <td>${call.inspector}</td>
+                    <td>${call.requested}</td>
+                    <td>${call.completed}</td>
+                    <td>${call.totalTime}</td>
+                    <td>${call.location}</td>
+                    <td>${call.sns.join(', ')}</td>
+                    <td>${call.reason}</td>
+                </tr>
+            `).join('');
+            
+            document.querySelector('#history-count').textContent = state.historyCalls.length;
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                background: #1a1a1a;
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+
+        // Clock out modal
+        function openClockOutModal() {
+            const hasVerificationCall = state.inProgressCalls.some(c => 
+                c.wo === state.currentWO && c.op.includes(state.currentOP)
+            );
+            
+            if (hasVerificationCall) {
+                // Show verification fields
+                document.getElementById('verification-alert').style.display = 'block';
+                document.getElementById('verification-result-section').style.display = 'block';
+                document.getElementById('regular-notes').style.display = 'none';
+                document.getElementById('clockout-submit-btn').disabled = true;
+            } else {
+                // Show regular clock out
+                document.getElementById('verification-alert').style.display = 'none';
+                document.getElementById('verification-result-section').style.display = 'none';
+                document.getElementById('regular-notes').style.display = 'block';
+                document.getElementById('clockout-submit-btn').disabled = false;
+            }
+            
+            document.getElementById('clockout-modal').classList.add('active');
+        }
+
+        function closeClockOutModal() {
+            document.getElementById('clockout-modal').classList.remove('active');
+            document.getElementById('clockout-form').reset();
+            document.querySelectorAll('.verification-option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById('fail-fields').style.display = 'none';
+            document.getElementById('pass-fields').style.display = 'none';
+            document.getElementById('clockout-submit-btn').disabled = true;
+        }
+
+        function handleVerificationResultChange(result) {
+            // Update visual selection
+            document.querySelectorAll('.verification-option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById(`${result}-option`).classList.add('selected');
+            
+            // Show/hide appropriate fields
+            if (result === 'fail') {
+                document.getElementById('fail-fields').style.display = 'block';
+                document.getElementById('pass-fields').style.display = 'none';
+            } else {
+                document.getElementById('fail-fields').style.display = 'none';
+                document.getElementById('pass-fields').style.display = 'block';
+            }
+            
+            // Enable submit button
+            document.getElementById('clockout-submit-btn').disabled = false;
+        }
+
+        function submitClockOut() {
+            const result = document.querySelector('input[name="verification-result"]:checked')?.value;
+            
+            // Check if this is a verification operation
+            const hasVerificationCall = state.inProgressCalls.some(c => 
+                c.wo === state.currentWO && c.op.includes(state.currentOP)
+            );
+            
+            if (hasVerificationCall) {
+                // Verification clock out - require pass/fail
+                if (!result) {
+                    alert('Please select Pass or Fail');
+                    return;
+                }
+                
+                if (result === 'fail') {
+                    const reason = document.getElementById('clockout-fail-reason').value;
+                    const notes = document.getElementById('clockout-fail-notes').value;
+                    
+                    if (!reason || !notes) {
+                        alert('Please fill in all required fields for failure');
+                        return;
+                    }
+                    
+                    // Simulate failing from WO page
+                    const call = state.inProgressCalls.find(c => c.wo === state.currentWO && c.op.includes(state.currentOP));
+                    if (call) {
+                        state.historyCalls.unshift({
+                            wo: call.wo,
+                            user: call.user,
+                            op: call.op,
+                            status: 'Failed',
+                            inspector: call.inspector.name,
+                            requested: 'Feb 26, 1:20 PM',
+                            completed: 'Feb 26, 1:35 PM',
+                            totalTime: '15m',
+                            reason: `${document.querySelector('#clockout-fail-reason option:checked').textContent} - ${notes}`,
+                            location: call.location,
+                            sns: call.sns
+                        });
+                        
+                        state.inProgressCalls = state.inProgressCalls.filter(c => c.id !== call.id);
+                    }
+                    
+                    showToast('Verification failed and logged. Clocked out of operation.');
+                } else {
+                    // Pass
+                    const call = state.inProgressCalls.find(c => c.wo === state.currentWO && c.op.includes(state.currentOP));
+                    if (call) {
+                        const notes = document.getElementById('clockout-pass-notes').value;
+                        
+                        state.historyCalls.unshift({
+                            wo: call.wo,
+                            user: call.user,
+                            op: call.op,
+                            status: 'Passed',
+                            inspector: call.inspector.name,
+                            requested: 'Feb 26, 1:20 PM',
+                            completed: 'Feb 26, 1:35 PM',
+                            totalTime: '15m',
+                            reason: notes || 'Verification passed',
+                            location: call.location,
+                            sns: call.sns
+                        });
+                        
+                        state.inProgressCalls = state.inProgressCalls.filter(c => c.id !== call.id);
+                    }
+                    
+                    showToast('Verification passed and logged. Clocked out of operation.');
+                }
+            } else {
+                // Regular clock out (no verification)
+                showToast('Clocked out of operation.');
+            }
+            
+            state.currentlyClockedIn = false;
+            closeClockOutModal();
+            renderCallboard();
+            updateWOPageButtons();
+        }
+
+        // Navigate to WO from callboard link
+        function navigateToWO(wo, op) {
+            state.currentWO = wo;
+            state.currentOP = op;
+            switchPage('wo');
+            renderWOPage();
+            updateWOPageButtons();
+        }
+
+        // Update WO page buttons based on verification status
+        function updateWOPageButtons() {
+            const hasInProgressCall = state.inProgressCalls.some(c => 
+                c.wo === state.currentWO && c.op.includes(state.currentOP)
+            );
+            const hasPendingCall = state.pendingCalls.some(c => 
+                c.wo === state.currentWO && c.op.includes(state.currentOP)
+            );
+            
+            const clockInBtn = document.getElementById('clock-in-btn');
+            const requestBtn = document.getElementById('request-verification-btn');
+            const clockOutBtn = document.getElementById('clock-out-btn');
+            const verificationStatus = document.getElementById('verification-status');
+            
+            // Check if currently clocked in (simulated state)
+            const isClockedIn = state.currentlyClockedIn || false;
+            
+            if (hasInProgressCall) {
+                // Inspector is working on verification - show clock out button
+                clockInBtn.style.display = 'none';
+                requestBtn.style.display = 'none';
+                clockOutBtn.style.display = 'block';
+                verificationStatus.style.display = 'none';
+            } else if (hasPendingCall) {
+                // Request is pending - show clock in to accept it
+                clockInBtn.style.display = 'block';
+                requestBtn.style.display = 'none';
+                clockOutBtn.style.display = 'none';
+                verificationStatus.style.display = 'block';
+            } else if (isClockedIn) {
+                // Clocked in but no verification - show request and clock out
+                clockInBtn.style.display = 'none';
+                requestBtn.style.display = 'block';
+                clockOutBtn.style.display = 'block';
+                verificationStatus.style.display = 'none';
+            } else {
+                // Not clocked in, no verification - show clock in only
+                clockInBtn.style.display = 'block';
+                requestBtn.style.display = 'none';
+                clockOutBtn.style.display = 'none';
+                verificationStatus.style.display = 'none';
+            }
+        }
+
+        // Handle clock in
+        function handleClockIn() {
+            state.currentlyClockedIn = true;
+            
+            // Check if there's a pending call for this WO/OP
+            const pendingCall = state.pendingCalls.find(c => 
+                c.wo === state.currentWO && c.op.includes(state.currentOP)
+            );
+            
+            if (pendingCall) {
+                // Move to in progress
+                state.inProgressCalls.push({
+                    ...pendingCall,
+                    inspector: { name: 'John Doe', avatar: 'JD', started: '0m ago' }
+                });
+                state.pendingCalls = state.pendingCalls.filter(c => c.id !== pendingCall.id);
+                
+                showToast('Clocked in! Verification request moved to In Progress.');
+                renderCallboard();
+            } else {
+                showToast('Clocked in to operation.');
+            }
+            
+            updateWOPageButtons();
+        }
+
+        // Initialize on load
+        init();
+    </script>
+    
+    <style>
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(400px); opacity: 0; }
+        }
+    </style>
+</body>
+</html>
